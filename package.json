@@ -1,0 +1,29 @@
+{
+  "name": "cfg-chomsky-normalizer",
+  "version": "0.0.0",
+  "description": "",
+  "main": "build/main.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "node --import tsx src/main.ts",
+    "start": "node build/main.js",
+    "test": "node --import tsx --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kywal/cfg-chomsky-normalizer.git"
+  },
+  "keywords": [],
+  "author": "Emanuel Kywal",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Kywal/cfg-chomsky-normalizer/issues"
+  },
+  "homepage": "https://github.com/Kywal/cfg-chomsky-normalizer#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
