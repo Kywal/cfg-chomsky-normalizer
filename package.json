@@ -4,8 +4,8 @@
   "description": "",
   "main": "build/main.js",
   "scripts": {
-    "build": "tsc",
-    "dev": "node --import tsx src/main.ts",
+    "build": "tsc --noEmit && tsc -p tsconfig.build.json",
+    "dev": "tsc --noEmit && node --import tsx src/main.ts",
     "start": "node build/main.js",
     "test": "node --import tsx --test"
   },
