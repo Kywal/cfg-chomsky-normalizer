@@ -25,12 +25,6 @@ const LINE_ENDING = /\r?\n/u;
 /** Matches the complete opening line of the production section. */
 const RULES_OPENING = /^Regras\s*:\s*\{$/u;
 
-/** Matches a numeric variable suffix at the end of already serialized symbols. */
-const NUMERIC_SUFFIX = /_\d+$/u;
-
-/** Matches one complete ASCII digit, identifying a terminal that needs separation. */
-const DIGIT_TERMINAL = /^\d$/u;
-
 /**
  * Reads a comma-separated declaration from one grammar section.
  * @param line - The complete declaration line.
@@ -195,56 +189,3 @@ export function parseGrammar(text: string): Grammar {
   return new Grammar(variables, alphabet, startVariable, entries);
 }
 
-/**
- * Formats one alternative so parsing preserves its symbol boundaries and lambda meaning.
- * @param symbols - Tokenized right-hand symbols.
- * @returns A production alternative in the grammar file format.
- */
-function formatAlternative(symbols: readonly string[]): string {
-  if (symbols.length === 0) {
-    return "lambda";
-  }
-  
-  let result = "";
-  
-  for (const symbol of symbols) {
-    if (NUMERIC_SUFFIX.test(result) && DIGIT_TERMINAL.test(symbol)) {
-      result += " ";
-    }
-
-    result += symbol;
-  }
-
-  if (result === "lambda") {
-    return symbols.join(" ");
-  }
-
-  return result;
-}
-
-/**
- * Validates and serializes a grammar in a deterministic, readable assignment format.
- * @param grammar - Grammar to validate and serialize.
- * @returns A newline-terminated document that can be read by {@link parseGrammar}.
- * @throws GrammarError if the grammar contains an invalid declaration or production.
- */
-export function formatGrammar(grammar: Grammar): string {
-  const validated = new Grammar(
-    grammar.variables(), grammar.alphabet(), grammar.startVariable(), grammar.productions()
-  );
-  
-  const lines = [
-    `Var = {${[...validated.variables()].join(", ")}}`,
-    `Alf = {${[...validated.alphabet()].join(", ")}}`,
-    `inicial: ${validated.startVariable()}`,
-    "Regras: {",
-  ];
-  
-  for (const [variable, alternatives] of validated.productions()) {
-    lines.push(`${variable} -> ${alternatives.map(formatAlternative).join(" | ")}`);
-  }
-
-  lines.push("}");
-  
-  return `${lines.join("\n")}\n`;
-}

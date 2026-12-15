@@ -150,6 +150,65 @@ export class Grammar {
     this.productionMap = productions;
   }
 
+  /**
+   * Validates and serializes the grammar in the format accepted by the parser.
+   * @returns A newline-terminated grammar document.
+   * @throws GrammarError if any declaration or production is invalid.
+   */
+  print(): string {
+    const validated = new Grammar(
+      this.variables(), this.alphabet(), this.startVariable(), this.productions()
+    );
+
+    const lines = [
+      `Var = {${[...validated.variables()].join(", ")}}`,
+      `Alf = {${[...validated.alphabet()].join(", ")}}`,
+      `inicial: ${validated.startVariable()}`,
+      "Regras: {",
+    ];
+
+    for (const [variable, alternatives] of validated.productions()) {
+      lines.push(`${variable} -> ${alternatives.map(this.formatAlternative).join(" | ")}`);
+    }
+
+    lines.push("}");
+
+    return `${lines.join("\n")}\n`;
+  }
+
+  /**
+   * Formats one alternative so parsing preserves its symbol boundaries and lambda meaning.
+   * @param symbols - Tokenized right-hand symbols.
+   * @returns A production alternative in the grammar file format.
+   */
+  private formatAlternative(symbols: readonly string[]): string {
+    /** Matches a numeric variable suffix at the end of already serialized symbols. */
+    const NUMERIC_SUFFIX = /_\d+$/u;
+
+    /** Matches one complete ASCII digit, identifying a terminal that needs separation. */
+    const DIGIT_TERMINAL = /^\d$/u;
+    
+    if (symbols.length === 0) {
+      return "lambda";
+    }
+    
+    let result = "";
+    
+    for (const symbol of symbols) {
+      if (NUMERIC_SUFFIX.test(result) && DIGIT_TERMINAL.test(symbol)) {
+        result += " ";
+      }
+
+      result += symbol;
+    }
+
+    if (result === "lambda") {
+      return symbols.join(" ");
+    }
+
+    return result;
+  }
+
   /** Checks whether a symbol occurs on either side of a production. */
   private isReferenced(name: string): boolean {
     for (const [variable, alternatives] of this.productionMap) {
@@ -159,4 +218,5 @@ export class Grammar {
     }
     return false;
   }
+  
 }
