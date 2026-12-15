@@ -13,6 +13,23 @@ npm ci
 npm run build
 ```
 
-O código compilado é gerado em `build/`. Execute `npm start` para iniciar o programa compilado ou `npm run dev` para executar o código TypeScript durante o desenvolvimento. Execute `npm test` para rodar os testes.
+O código compilado é gerado em `build/`. Execute `npm test` para rodar os testes. Ainda não há testes no projeto.
 
-A interface de linha de comando e a conversão serão implementadas nas próximas etapas.
+## Execução
+
+```sh
+npm start -- [--verbose] <entrada> <saída>
+```
+
+Também é possível executar o código TypeScript com `npm run dev -- <entrada> <saída>`.
+
+### Argumentos obrigatórios
+
+- `<entrada>` é o caminho do arquivo que contém a gramática de entrada.
+- `<saída>` é o caminho do arquivo que receberá a gramática convertida.
+
+> Argumentos inválidos produzem uma mensagem de erro e código de saída 1.
+
+### Opções
+
+- `--verbose` ativará o registro da gramática inicial e das etapas da conversão em um arquivo de log.
