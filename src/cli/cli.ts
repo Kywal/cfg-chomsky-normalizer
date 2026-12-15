@@ -6,7 +6,7 @@ export interface CliArguments {
   verbose: boolean;
 }
 
-/** Valida os argumentos da CLI e retorna os caminhos e a opção de log. */
+/** Validates CLI arguments and returns the paths and logging option. */
 export function parseCliArguments(args: string[]): CliArguments {
   const { values, positionals } = parseArgs({
     args,

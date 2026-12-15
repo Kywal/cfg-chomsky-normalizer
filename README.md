@@ -1,35 +1,35 @@
-# FCG Chomsky Normalizer
+# CFG Chomsky Normalizer
 
-Projeto em TypeScript para normalização de gramáticas na Forma Normal de Chomsky.
+A TypeScript project for normalizing Context-Free Grammars to Chomsky normal form.
 
-## Requisitos
+## Requirements
 
-- Node.js 24 e npm
+- Node.js 24 and npm
 
-## Instalação e compilação
+## Installation and build
 
 ```sh
 npm ci
 npm run build
 ```
 
-O código compilado é gerado em `build/`. Execute `npm test` para rodar os testes. Ainda não há testes no projeto.
 
-## Execução
+
+## Usage
 
 ```sh
-npm start -- [--verbose] <entrada> <saída>
+npm start -- [--verbose] <input> <output>
 ```
 
-Também é possível executar o código TypeScript com `npm run dev -- <entrada> <saída>`.
+You can also run the TypeScript code with `npm run dev -- <input> <output>`.
 
-### Argumentos obrigatórios
+### Required arguments
 
-- `<entrada>` é o caminho do arquivo que contém a gramática de entrada.
-- `<saída>` é o caminho do arquivo que receberá a gramática convertida.
+- `<input>` is the path to the file containing the input grammar.
+- `<output>` is the path to the file that will contain the converted grammar.
 
-> Argumentos inválidos produzem uma mensagem de erro e código de saída 1.
+> Invalid arguments produce an error message and exit code 1.
 
-### Opções
+### Options
 
-- `--verbose` ativará o registro da gramática inicial e das etapas da conversão em um arquivo de log.
+- `--verbose` will enable logging of the initial grammar and each conversion step to a log file.

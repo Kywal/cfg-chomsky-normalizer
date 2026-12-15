@@ -1,6 +1,6 @@
 import { parseCliArguments } from "./cli/cli";
 
-/** Valida os argumentos e informa erros de uso na saída de erro. */
+/** Validates arguments and reports usage errors to standard error. */
 function startMainProcess(args: string[]): void {
   try {
     parseCliArguments(args);
