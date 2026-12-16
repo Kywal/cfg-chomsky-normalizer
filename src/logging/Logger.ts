@@ -52,7 +52,8 @@ export class Logger {
     const index = String(this.index + 1).padStart(2, "0");
     appendFileSync(
         this.path,
-        `========== ${index} — ${stage} ==========\n${grammar.print()}\n`, "utf8"
+        `========== ${index} — ${stage} ==========\n${grammar.print()}\n`,
+        "utf8"
     );
     this.index++;
   }
