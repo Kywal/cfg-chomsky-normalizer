@@ -17,13 +17,20 @@ npm run build
 
 ## Usage
 
+To use it after building, execute:
+
 ```sh
 npm start -- [--verbose] <input> <output>
 ```
 
-You can also run the TypeScript code with `npm run dev -- <input> <output>`.
 
-Run `npm test` to run the tests. `npm run build` checks the types of source and tests before compiling the source. `npm run dev` also checks types before starting the program.
+To run the TypeScript source without build:
+
+```sh
+npm run dev -- [--verbose] <input> <output>
+```
+
+Run `npm test` to run the tests. Both `npm run build` and `npm run dev` checks the types of source and tests before compiling/executing the source.
 
 ### Required arguments
 
@@ -41,8 +48,27 @@ used on subsequent runs. Existing logs are preserved. Each log entry
 has a sequential index and a labeled separator.
 
 ```sh
-npm start -- --verbose tests/fixtures/success/complex/01-sucess.txt result.txt
+npm start -- --verbose tests/fixtures/success/complex/complex-assignment-example.txt result.txt
 ```
+
+## Fixtures, delivery examples and report
+
+The `tests/fixtures/` directory contains the following groups:
+
+```text
+tests/fixtures/
+├── delivery/
+│   ├── inputs/
+│   └── outputs/
+├── error/
+└── success/
+    ├── complex/
+    └── simple/
+```
+
+- The `delivery/` fixtures are intended for the assignment submission, with corresponding inputs and outputs in separate directories. These pairs cover empty productions, unit productions, useless symbols, the empty language and a combined normalization case. `npm test` checks their format, normal form and bounded language preservation.
+- The `success/` fixtures contain valid grammars grouped by complexity; 
+- The `error/` folder contains invalid inputs for validation tests. 
 
 ## Grammar format
 

@@ -1,0 +1,43 @@
+\documentclass[12pt]{article}
+\usepackage{indentfirst}
+\usepackage{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{hyperref}
+\geometry{tmargin=3cm, lmargin=3cm, rmargin=2cm, bmargin=2cm}
+\linespread{1.3}
+\renewcommand{\familydefault}{\sfdefault}
+\titleformat*{\section}{\Large\bfseries\rmfamily}
+\titleformat*{\subsection}{\large\bfseries\rmfamily}
+\title{Normalização de Gramáticas Livres de Contexto para a Forma Normal de Chomsky}
+\author{Emanuel Kywal Pinto Cabral Filho}
+\date{2026}
+\begin{document}
+\rmfamily
+\begin{center}
+  {\large UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE} \\
+  \vspace{4cm}
+  {\Huge\bfseries \thetitle} \\
+  \vspace{1cm}
+  {\normalsize Discente: \theauthor} \\
+  \vspace{6cm}
+  NATAL -- RN \textbar{} \thedate
+\end{center}
+\normalfont
+\newpage
+\section{Objetivo e projeto}
+O programa lê uma gramática livre de contexto e escreve uma gramática equivalente na Forma Normal de Chomsky (FNC). Ele foi implementado em TypeScript e executa no Node.js. A entrada e a saída usam a mesma representação textual. A linha de comando recebe os caminhos dos arquivos de entrada e saída; a opção \texttt{--verbose} registra a gramática após cada etapa.
+
+\section{Estruturas de dados e validação}
+A classe \texttt{Grammar} encapsula variáveis e terminais como conjuntos e produções como um mapa de variáveis para listas de alternativas. Cada alternativa é uma lista ordenada de símbolos; uma lista vazia representa lambda. Os métodos de consulta retornam cópias, enquanto os métodos públicos validam as alterações. O leitor verifica declarações, referências a símbolos e sintaxe das produções antes de construir a gramática. A serialização da saída valida novamente a gramática.
+
+\section{Transformação}
+As etapas de simplificação são executadas em ordem. As produções vazias são removidas pelo cálculo das variáveis anuláveis e pela geração de alternativas com suas ocorrências omitidas. Se a variável inicial for anulável, uma nova variável inicial preserva lambda. As produções unitárias são removidas por meio da alcançabilidade entre variáveis através dessas regras. As variáveis produtivas são identificadas por um cálculo de ponto fixo; em seguida, as inalcançáveis são removidas por uma busca nas produções a partir da variável inicial. Uma linguagem vazia é informada e representada na saída por um conjunto vazio de regras.
+
+Na conversão, uma variável auxiliar compartilhada é introduzida para cada terminal que aparece em uma alternativa de tamanho maior que um. As alternativas mais longas são divididas em produções binárias usando novas variáveis. Os nomes gerados seguem a convenção de letra maiúscula e sufixo numérico e não coincidem com declarações existentes.
+
+\section{Validação e limitações}
+O projeto inclui testes semânticos das etapas e exemplos de entrada com suas respectivas saídas, abrangendo produções vazias e unitárias, símbolos inúteis e linguagem vazia. O log detalhado registra gramáticas intermediárias. Os testes exercitam casos selecionados e não constituem uma prova formal de equivalência de linguagens. A remoção de produções vazias pode gerar uma quantidade exponencial de alternativas quando há muitas ocorrências anuláveis.
+\end{document}
