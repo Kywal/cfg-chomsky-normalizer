@@ -1,0 +1,13 @@
+Var = {A, B, C, S_1, S_0, S_2, S_3, S_4}
+Alf = {a, b}
+inicial: S_1
+Regras: {
+A -> a
+B -> b
+C -> a
+S_1 -> lambda | a | S_0S_2 | S_0S_4
+S_0 -> a
+S_2 -> AS_3
+S_3 -> BC
+S_4 -> BC
+}
