@@ -58,3 +58,7 @@ A -> 111 | lambda
 B -> 0
 }
 ```
+
+## Normalization
+
+The program removes empty and unit productions and useless symbols, isolates terminals in longer alternatives, and binarizes productions. The verbose log records the grammar after each stage. An empty language is reported and written with no rules.
