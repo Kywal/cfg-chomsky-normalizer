@@ -1,7 +1,7 @@
 import { Logger } from "../../logging/Logger";
 import { Grammar } from "../model/Grammar";
 import type {Alternative, Terminal, Variable, Variables} from "../model/types";
-import { generateVariableName } from "./utils";
+import { generateVariableName } from "../utils";
 
 /** Removes empty productions while preserving the language, including lambda.
  *
