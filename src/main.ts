@@ -3,6 +3,7 @@ import { readGrammarFile, writeGrammarFile } from "./io/grammarFiles";
 import { removeEmptyProductions } from "./grammar/simplification/emptyProductionsRemoval";
 import { removeUnitProductions } from "./grammar/simplification/unitProductionsRemoval";
 import { removeUnproductiveSymbols, removeUnreachableSymbols } from "./grammar/simplification/uselessSymbolsRemoval";
+import { isolateTerminals } from "./grammar/normalization/terminalIsolation";
 import { Logger } from "./logging/Logger";
 
 /** Reads and writes a grammar, reporting any argument, validation, or file error. */
@@ -25,6 +26,8 @@ function startMainProcess(args: string[]): void {
     if (grammar.productions().size === 0) {
       console.log("The grammar generates an empty language.");
     }
+
+    isolateTerminals(grammar, options.verbose);
 
     writeGrammarFile(options.output, grammar);
   } catch (error) {
