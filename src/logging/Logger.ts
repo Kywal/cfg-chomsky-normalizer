@@ -6,6 +6,7 @@ import { Grammar } from "../grammar/model/Grammar";
 export class Logger {
   private static readonly instance = new Logger();
   private path: string | undefined;
+  private index = 0;
 
   private constructor() {}
 
@@ -20,6 +21,7 @@ export class Logger {
    */
   initialize(inputPath: string): void {
     this.path = undefined;
+    this.index = 0;
     const directory = join(process.cwd(), "output");
     const filename = basename(inputPath);
     const name = basename(filename, extname(filename));
@@ -44,7 +46,14 @@ export class Logger {
    * @throws If the logger has not been initialized or writing fails.
    */
   logGrammar(stage: string, grammar: Grammar): void {
-    if (this.path === undefined) throw new Error("Logger has not been initialized.");
-    appendFileSync(this.path, `${stage}\n${grammar.print()}\n`, "utf8");
+    if (this.path === undefined)
+      throw new Error("Logger has not been initialized.");
+
+    const index = String(this.index + 1).padStart(2, "0");
+    appendFileSync(
+        this.path,
+        `========== ${index} — ${stage} ==========\n${grammar.print()}\n`, "utf8"
+    );
+    this.index++;
   }
 }
