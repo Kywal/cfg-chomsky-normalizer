@@ -23,18 +23,22 @@ npm start -- [--verbose] <input> <output>
 
 You can also run the TypeScript code with `npm run dev -- <input> <output>`.
 
-Run `npm test` to run the tests. `npm run build` checks the types of source and tests before compiling the source. `npm run dev` also checks types before starting the program. The CLI currently validates arguments only; file processing and normalization are planned for later stages.
+Run `npm test` to run the tests. `npm run build` checks the types of source and tests before compiling the source. `npm run dev` also checks types before starting the program.
 
 ### Required arguments
 
 - `<input>` is the path to the file containing the input grammar.
-- `<output>` is the path to the file that will contain the converted grammar.
+- `<output>` is the exact path to the output grammar file. Its parent directory must exist.
 
 > Invalid arguments produce an error message and exit code 1.
 
 ### Options
 
-- `--verbose` will enable logging of the initial grammar and each conversion step to a log file.
+- `--verbose` records the initial grammar in `output/` under the current working directory. The log is named `01-<input-name>.log`, with the next available number used on subsequent runs. Existing logs are preserved.
+
+```sh
+npm start -- --verbose tests/fixtures/success/01-sucess.txt result.txt
+```
 
 ## Grammar format
 
