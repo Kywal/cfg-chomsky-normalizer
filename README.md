@@ -51,7 +51,7 @@ has a sequential index and a labeled separator.
 npm start -- --verbose tests/fixtures/success/complex/complex-assignment-example.txt result.txt
 ```
 
-## Fixtures, delivery examples and report
+## Fixtures and delivery examples
 
 The `tests/fixtures/` directory contains the following groups:
 
@@ -69,6 +69,10 @@ tests/fixtures/
 - The `delivery/` fixtures are intended for the assignment submission, with corresponding inputs and outputs in separate directories. These pairs cover empty productions, unit productions, useless symbols, the empty language and a combined normalization case. `npm test` checks their format, normal form and bounded language preservation.
 - The `success/` fixtures contain valid grammars grouped by complexity; 
 - The `error/` folder contains invalid inputs for validation tests. 
+
+## Report
+The report `.pdf` and `.tex` files are in the `report` folder and have been written in Brazilian Portuguese
+
 
 ## Grammar format
 

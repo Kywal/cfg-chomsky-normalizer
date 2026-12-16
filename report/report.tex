@@ -22,22 +22,79 @@
   {\Huge\bfseries \thetitle} \\
   \vspace{1cm}
   {\normalsize Discente: \theauthor} \\
+  {\normalsize Docente: Valdigleis da Silva Costa} \\
   \vspace{6cm}
   NATAL -- RN \textbar{} \thedate
 \end{center}
 \normalfont
 \newpage
 \section{Objetivo e projeto}
-O programa lê uma gramática livre de contexto e escreve uma gramática equivalente na Forma Normal de Chomsky (FNC). Ele foi implementado em TypeScript e executa no Node.js. A entrada e a saída usam a mesma representação textual. A linha de comando recebe os caminhos dos arquivos de entrada e saída; a opção \texttt{--verbose} registra a gramática após cada etapa.
+O programa lê uma gramática livre de contexto 
+e escreve uma gramática equivalente 
+na Forma Normal de Chomsky (FNC). 
+Ele foi implementado em TypeScript e é executado pelo Node.js. 
+Além disso, entrada e a saída usam a mesma representação textual e 
+seus arquivos são definidos a partir da linha de comando, 
+que recebe os caminhos de ambos e possibilita a utilização 
+da flag \texttt{--verbose} para registrar um log com 
+a gramática após cada etapa do processo de normalização.
 
 \section{Estruturas de dados e validação}
-A classe \texttt{Grammar} encapsula variáveis e terminais como conjuntos e produções como um mapa de variáveis para listas de alternativas. Cada alternativa é uma lista ordenada de símbolos; uma lista vazia representa lambda. Os métodos de consulta retornam cópias, enquanto os métodos públicos validam as alterações. O leitor verifica declarações, referências a símbolos e sintaxe das produções antes de construir a gramática. A serialização da saída valida novamente a gramática.
+A gramática é representada pela classe \texttt{Grammar}, que encapsula
+seus atributos internos: o conjunto de variáveis, o alfabeto, a variável
+inicial e o mapa de produções. Essa escolha impede alterações diretas nessas
+estruturas. Os métodos de consulta retornam cópias, inclusive das alternativas,
+e os métodos públicos de edição controlam a inclusão e a remoção de símbolos
+e produções e a mudança da variável inicial. Assim, as operações preservam as
+referências entre declarações e regras e rejeitam alterações inválidas.
+
+Os demais elementos do modelo são definidos por tipos TypeScript. Variáveis e
+terminais recebem tipos próprios; conjuntos, alfabeto e produções utilizam
+\texttt{Set} e \texttt{Map}. Cada alternativa é uma lista ordenada de símbolos,
+sendo a lista vazia a representação de lambda. Como os tipos TypeScript não
+validam dados em tempo de execução, funções construtoras verificam e criam os
+valores do modelo. Validações semânticas complementares conferem, entre outras
+restrições, a declaração da variável inicial, a ausência de interseção entre
+variáveis e terminais e as referências nas produções.
+
+O módulo de I/O verifica também a sintaxe do arquivo antes de construir a gramática.
+A serialização da saída reconstrói e valida a gramática para verificar novamente
+seus contratos antes de produzir o texto.
 
 \section{Transformação}
-As etapas de simplificação são executadas em ordem. As produções vazias são removidas pelo cálculo das variáveis anuláveis e pela geração de alternativas com suas ocorrências omitidas. Se a variável inicial for anulável, uma nova variável inicial preserva lambda. As produções unitárias são removidas por meio da alcançabilidade entre variáveis através dessas regras. As variáveis produtivas são identificadas por um cálculo de ponto fixo; em seguida, as inalcançáveis são removidas por uma busca nas produções a partir da variável inicial. Uma linguagem vazia é informada e representada na saída por um conjunto vazio de regras.
+As etapas de simplificação são executadas em ordem. 
+As produções vazias são removidas pelo cálculo das variáveis 
+anuláveis e pela geração de alternativas com suas 
+ocorrências omitidas. Se a variável inicial for anulável, 
+uma nova variável inicial preserva lambda. 
+As produções unitárias são removidas por meio da alcançabilidade
+entre variáveis ligadas por regras cujo lado direito contém uma única variável.
 
-Na conversão, uma variável auxiliar compartilhada é introduzida para cada terminal que aparece em uma alternativa de tamanho maior que um. As alternativas mais longas são divididas em produções binárias usando novas variáveis. Os nomes gerados seguem a convenção de letra maiúscula e sufixo numérico e não coincidem com declarações existentes.
+A identificação de variáveis produtivas começa pelas que possuem alguma
+alternativa formada apenas por terminais ou por lambda. Em seguida, são
+acrescentadas as variáveis com uma alternativa cujos símbolos são terminais ou
+variáveis já identificadas como produtivas. Esse processo se repete até que
+nenhuma variável seja acrescentada. As demais são improdutivas: suas produções e
+as alternativas que as referenciam são removidas. Depois, uma busca a partir da
+variável inicial identifica as variáveis alcançáveis; as demais e suas regras
+são removidas. Se a linguagem for vazia, isso é informado e a saída contém um
+conjunto vazio de regras.
+
+Na conversão para FNC, o isolamento de terminais substitui cada terminal que
+aparece em uma alternativa com dois ou mais símbolos por uma variável auxiliar.
+Para cada terminal, é criada uma produção auxiliar que deriva esse terminal;
+a mesma variável é reutilizada nas demais ocorrências. Produções com um único
+terminal e a eventual produção lambda permanecem inalteradas. Em seguida, as
+alternativas com mais de duas variáveis são divididas em produções binárias por
+meio de novas variáveis auxiliares. Os nomes gerados seguem a convenção de letra
+maiúscula e sufixo numérico e não coincidem com declarações existentes.
 
 \section{Validação e limitações}
-O projeto inclui testes semânticos das etapas e exemplos de entrada com suas respectivas saídas, abrangendo produções vazias e unitárias, símbolos inúteis e linguagem vazia. O log detalhado registra gramáticas intermediárias. Os testes exercitam casos selecionados e não constituem uma prova formal de equivalência de linguagens. A remoção de produções vazias pode gerar uma quantidade exponencial de alternativas quando há muitas ocorrências anuláveis.
+O projeto inclui testes semânticos das etapas e exemplos 
+de entrada com suas respectivas saídas, abrangendo produções 
+vazias e unitárias, símbolos inúteis e linguagem vazia. 
+O log detalhado registra gramáticas intermediárias. Por fim, 
+os testes exercitam casos selecionados mas não constituem uma prova
+formal de equivalência de linguagens.
+
 \end{document}
