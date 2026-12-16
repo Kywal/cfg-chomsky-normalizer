@@ -6,13 +6,13 @@ import { Grammar } from "../../src/grammar/model/Grammar";
 import { MalformedGrammarError } from "../../src/grammar/model/errors";
 
 test("parses and round-trips the assignment example", () => {
-  const grammar = parseGrammar(readFixture("success/complex/01-sucess.txt").replaceAll("\n", "\r\n"));
+  const grammar = parseGrammar(readFixture("success/complex/complex-assignment-example.txt").replaceAll("\n", "\r\n"));
   assert.deepEqual([...grammar.productions()].find(([name]) => name === "A")?.[1], [["1", "1", "1"], []]);
   assert.deepEqual(parseGrammar(grammar.print()), grammar);
 });
 
 test("preserves numeric suffix boundaries and literal lambda terminals", () => {
-  const parsed = parseGrammar(readFixture("success/simple/02-sucess.txt"));
+  const parsed = parseGrammar(readFixture("success/simple/simple-basic-grammar.txt"));
   assert.deepEqual(parseGrammar(parsed.print()), parsed);
 
   const grammar = new Grammar(["S", "X_10"], ["1", "l", "a", "m", "b", "d"], "S", [
@@ -26,11 +26,11 @@ test("preserves numeric suffix boundaries and literal lambda terminals", () => {
 
 test("accepts empty rules and removes duplicate alternatives", () => {
   assert.equal(parseGrammar(new Grammar(["S"], [], "S", []).print()).productions().size, 0);
-  assert.deepEqual([...parseGrammar(readFixture("success/complex/01-sucess.txt").replace("A -> 111 | lambda", "A -> lambda | lambda")).productions()].find(([name]) => name === "A")?.[1], [[]]);
+  assert.deepEqual([...parseGrammar(readFixture("success/complex/complex-assignment-example.txt").replace("A -> 111 | lambda", "A -> lambda | lambda")).productions()].find(([name]) => name === "A")?.[1], [[]]);
 });
 
 test("parses whitespace and Unicode symbols and rejects malformed alternatives", () => {
-  const text = readFixture("success/simple/02-sucess.txt")
+  const text = readFixture("success/simple/simple-basic-grammar.txt")
     .replace("Alf = {a, b}", "Alf = {a, b, 😀}")
     .replace("S -> aA | b", "S   ->   😀 A   |   b   ");
   const grammar = parseGrammar(text);

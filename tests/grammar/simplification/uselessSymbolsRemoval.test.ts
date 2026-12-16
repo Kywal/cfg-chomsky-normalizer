@@ -20,7 +20,7 @@ test("removes unproductive cycles before finding reachable variables", () => {
 });
 
 test("retains only the initial variable and no rules for an empty language", () => {
-  const grammar = parseGrammar(readFixture("success/simple/empty-language.txt"));
+  const grammar = parseGrammar(readFixture("success/simple/simple-empty-language.txt"));
   removeUnproductiveSymbols(grammar);
   removeUnreachableSymbols(grammar);
   assert.deepEqual([...grammar.variables()], ["S"]);
