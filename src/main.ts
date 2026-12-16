@@ -1,14 +1,16 @@
 import { parseCliArguments } from "./cli/cli";
+import { readGrammarFile, writeGrammarFile } from "./io/grammarFiles";
 
-/** Validates arguments and reports usage errors to standard error. */
+/** Reads and writes a grammar, reporting any argument, validation, or file error. */
 function startMainProcess(args: string[]): void {
   try {
-    parseCliArguments(args);
+    const options = parseCliArguments(args);
+    const grammar = readGrammarFile(options.input);
+
+    writeGrammarFile(options.output, grammar);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-
     console.error(message);
-    console.error("Uso: node build/main.js [--verbose] <entrada> <saída>");
     process.exitCode = 1;
   }
 }
