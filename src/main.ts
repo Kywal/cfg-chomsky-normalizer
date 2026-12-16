@@ -1,5 +1,6 @@
 import { parseCliArguments } from "./cli/cli";
 import { readGrammarFile, writeGrammarFile } from "./io/grammarFiles";
+import { removeEmptyProductions } from "./grammar/simplification/emptyProductionsRemoval";
 import { Logger } from "./logging/Logger";
 
 /** Reads and writes a grammar, reporting any argument, validation, or file error. */
@@ -13,6 +14,8 @@ function startMainProcess(args: string[]): void {
       logger.initialize(options.input);
       logger.logGrammar("Initial grammar", grammar);
     }
+
+    removeEmptyProductions(grammar, options.verbose);
 
     writeGrammarFile(options.output, grammar);
   } catch (error) {
