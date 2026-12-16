@@ -78,6 +78,7 @@ export function createStartVariable(value: string, variables: Variables): StartV
 
 /**
  * Validates productions against the declared symbols and removes duplicate alternatives.
+ *
  * @param entries - Left-hand variable names and tokenized alternatives.
  * @param variables - Declared variables.
  * @param alphabet - Declared terminals.
@@ -90,7 +91,7 @@ export function createProductions(
   variables: Variables,
   alphabet: Alphabet,
 ): Productions {
-  const productions = new Map<Variable, Alternative[]>();
+  const productions: Productions = new Map();
   
   for (const [name, alternatives] of entries) {
     const variable = createVariable(name);

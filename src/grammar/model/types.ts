@@ -6,17 +6,17 @@ export type Variable = string & { readonly __variable: unique symbol };
 export type Terminal = string & { readonly __terminal: unique symbol };
 
 /** A set of declared nonterminals. */
-export type Variables = ReadonlySet<Variable>;
+export type Variables = Set<Variable>;
 
 /** A set of declared terminals. */
-export type Alphabet = ReadonlySet<Terminal>;
+export type Alphabet = Set<Terminal>;
 
 /** A declared initial nonterminal. */
 export type StartVariable = Variable & { readonly __startVariable: unique symbol };
 
 /** An ordered sequence of symbols. An empty sequence represents lambda. */
-export type Alternative = readonly (Variable | Terminal)[];
+export type Alternative = (Variable | Terminal)[];
 
 /** Production alternatives grouped by their left-hand variable. */
-export type Productions = ReadonlyMap<Variable, readonly Alternative[]>;
+export type Productions = Map<Variable, Alternative[]>;
 

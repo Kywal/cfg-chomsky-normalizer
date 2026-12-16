@@ -25,7 +25,7 @@ export function validateAlternative(
   variables: Variables, 
   alphabet: Alphabet
 ): Alternative {
-  const symbols: (Variable | Terminal)[] = [];
+  const symbols: Alternative = [];
 
   for (const symbol of alternative) {
     if (variables.has(symbol as Variable)) {

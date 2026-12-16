@@ -1,7 +1,7 @@
 import { createAlphabet, createProductions, createStartVariable, createTerminal, createVariable, createVariables } from "./constructors";
 import { ReferencedSymbolError } from "./errors";
 import { validateDisjointSymbols } from "./semanticValidations";
-import type { Alphabet, Productions, StartVariable, Terminal, Variable, Variables } from "./types";
+import type { Alphabet, Alternative, Productions, StartVariable, Terminal, Variable, Variables } from "./types";
 
 /** A context-free grammar whose updates preserve its declaration and production invariants. */
 export class Grammar {
@@ -69,7 +69,7 @@ export class Grammar {
    */
   addVariable(name: string): void {
     validateDisjointSymbols([name], this.terminalSet);
-    const variable = createVariable(name);
+    const variable: Variable = createVariable(name);
     this.variableSet = new Set([...this.variableSet, variable]);
   }
 
@@ -80,7 +80,7 @@ export class Grammar {
    */
   addTerminal(name: string): void {
     validateDisjointSymbols(this.variableSet, [name]);
-    const terminal = createTerminal(name);
+    const terminal: Terminal = createTerminal(name);
     this.terminalSet = new Set([...this.terminalSet, terminal]);
   }
 
@@ -92,11 +92,11 @@ export class Grammar {
   removeVariable(name: string): void {
     if (!this.variableSet.has(name as Variable)) return;
 
-    if (name === this.initialVariable || this.isReferenced(name)) {
+    if (name === this.initialVariable || this.isReferenced(name as Variable)) {
       throw new ReferencedSymbolError(`Variable is referenced: ${name}`);
     }
 
-    const variables = new Set(this.variableSet);
+    const variables: Variables = new Set(this.variableSet);
     variables.delete(name as Variable);
     this.variableSet = variables;
   }
@@ -119,7 +119,7 @@ export class Grammar {
   addProduction(name: string, alternative: readonly string[]): void {
     const existing = this.productionMap.get(name as Variable) ?? [];
     const validated = createProductions([[name, [...existing, alternative]]], this.variableSet, this.terminalSet);
-    const productions = new Map(this.productionMap);
+    const productions: Productions = new Map(this.productionMap);
 
     for (const [variable, alternatives] of validated) {
       productions.set(variable, alternatives);
@@ -138,8 +138,10 @@ export class Grammar {
     const existing = this.productionMap.get(variable);
     if (existing === undefined) return;
 
-    const remaining = existing.filter((item) => JSON.stringify(item) !== JSON.stringify(alternative));
-    const productions = new Map(this.productionMap);
+    const remaining: Alternative[] = existing.filter(
+        (item) => JSON.stringify(item) !== JSON.stringify(alternative)
+    );
+    const productions: Productions = new Map(this.productionMap);
 
     if (remaining.length === 0) {
       productions.delete(variable);
@@ -181,7 +183,7 @@ export class Grammar {
    * @param symbols - Tokenized right-hand symbols.
    * @returns A production alternative in the grammar file format.
    */
-  private formatAlternative(symbols: readonly string[]): string {
+  private formatAlternative(symbols: Alternative): string {
     /** Matches a numeric variable suffix at the end of already serialized symbols. */
     const NUMERIC_SUFFIX = /_\d+$/u;
 
@@ -210,9 +212,9 @@ export class Grammar {
   }
 
   /** Checks whether a symbol occurs on either side of a production. */
-  private isReferenced(name: string): boolean {
+  private isReferenced(name: Variable): boolean {
     for (const [variable, alternatives] of this.productionMap) {
-      if (variable === name || alternatives.some((alternative) => alternative.includes(name as Variable | Terminal))) {
+      if (variable === name || alternatives.some((alternative) => alternative.includes(name))) {
         return true;
       }
     }
