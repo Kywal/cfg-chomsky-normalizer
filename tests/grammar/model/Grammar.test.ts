@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Grammar } from "../../src/grammar/model/Grammar";
-import { ReferencedSymbolError, UndeclaredStartVariableError, UndeclaredSymbolError } from "../../src/grammar/model/errors";
+import { Grammar } from "../../../src/grammar/model/Grammar";
+import { ReferencedSymbolError, UndeclaredStartVariableError, UndeclaredSymbolError } from "../../../src/grammar/model/errors";
 
 test("edits declared symbols and productions without invalidating references", () => {
   const grammar = new Grammar(["S"], ["a"], "S", [["S", [["a"]]]]);
@@ -29,10 +29,12 @@ test("copies constructor inputs and all returned collections", () => {
   const alternatives = [["a"]];
   const grammar = new Grammar(["S"], ["a"], "S", [["S", alternatives]]);
   alternatives[0]!.push("a");
-  (grammar.variables() as unknown as Set<string>).clear();
-  (grammar.alphabet() as unknown as Set<string>).clear();
-  const productions = grammar.productions() as unknown as Map<string, string[][]>;
-  productions.get("S")![0]!.push("a");
+  const variable = grammar.startVariable();
+  const terminal = [...grammar.alphabet()][0]!;
+  grammar.variables().clear();
+  grammar.alphabet().clear();
+  const productions = grammar.productions();
+  productions.get(variable)![0]!.push(terminal);
   productions.clear();
   assert.deepEqual([...grammar.variables()], ["S"]);
   assert.deepEqual([...grammar.alphabet()], ["a"]);
