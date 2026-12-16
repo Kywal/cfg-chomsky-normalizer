@@ -23,7 +23,15 @@ test("resolves chains, cycles and multiple paths without duplicate productions",
     assert.equal(new Set(alternatives.map((alternative) => JSON.stringify(alternative))).size, alternatives.length);
   }
   const start = grammar.productions().get(grammar.startVariable())!;
-  assert.deepEqual(new Set(start.map((alternative) => JSON.stringify(alternative))), new Set([["a"], ["b"], ["a", "b"]].map((alternative) => JSON.stringify(alternative))));
+  assert.deepEqual(
+    new Set(
+      start.map(
+        (alternative) => JSON.stringify(alternative))
+    ), 
+    new Set(
+      [["a"], ["b"], ["a", "b"]].map((alternative) => JSON.stringify(alternative))
+    )
+  );
 });
 
 test("preserves lambda on the fresh initial variable after empty-production removal", () => {
