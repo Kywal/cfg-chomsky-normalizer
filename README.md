@@ -34,10 +34,14 @@ Run `npm test` to run the tests. `npm run build` checks the types of source and 
 
 ### Options
 
-- `--verbose` records the initial grammar and the results of empty and unit production removal in `output/` under the current working directory. The log is named `01-<input-name>.log`, with the next available number used on subsequent runs. Existing logs are preserved. Each log entry has a sequential index and a labeled separator.
+- `--verbose` records the grammar in each step of the normalization 
+process in `output/` under the current working directory. 
+The log is named `01-<input-name>.log`, with the next available number 
+used on subsequent runs. Existing logs are preserved. Each log entry 
+has a sequential index and a labeled separator.
 
 ```sh
-npm start -- --verbose tests/fixtures/success/01-sucess.txt result.txt
+npm start -- --verbose tests/fixtures/success/complex/01-sucess.txt result.txt
 ```
 
 ## Grammar format
