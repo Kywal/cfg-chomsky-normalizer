@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { Grammar } from "../grammar/Grammar";
+import { Grammar } from "../grammar/model/Grammar";
 import { parseGrammar } from "./converterFromTextToGrammar";
 
 /** Reads and validates a UTF-8 grammar file.

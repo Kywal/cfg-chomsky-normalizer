@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFixture } from "../utils";
-import { parseGrammar } from "../../src/grammar/converterFromTextToGrammar";
-import { Grammar } from "../../src/grammar/Grammar";
-import { MalformedGrammarError } from "../../src/grammar/errors";
+import { parseGrammar } from "../../src/io/converterFromTextToGrammar";
+import { Grammar } from "../../src/grammar/model/Grammar";
+import { MalformedGrammarError } from "../../src/grammar/model/errors";
 
 test("parses and round-trips the assignment example", () => {
   const grammar = parseGrammar(readFixture("success/01-sucess.txt").replaceAll("\n", "\r\n"));

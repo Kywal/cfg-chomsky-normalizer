@@ -1,5 +1,5 @@
-import { Grammar } from "../grammar/Grammar";
-import { MalformedGrammarError } from "../grammar/errors";
+import { Grammar } from "../grammar/model/Grammar";
+import { MalformedGrammarError } from "../grammar/model/errors";
 
 /** Matches the entire Var declaration; group 1 contains its comma-separated contents. Whitespace is accepted around its delimiters. */
 const VARIABLES_DECLARATION = /^Var\s*=\s*\{(.*)\}$/u;

@@ -1,6 +1,6 @@
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
-import { Grammar } from "../grammar/Grammar";
+import { Grammar } from "../grammar/model/Grammar";
 
 /** Writes the intermediate grammars for one execution to a uniquely named log. */
 export class Logger {

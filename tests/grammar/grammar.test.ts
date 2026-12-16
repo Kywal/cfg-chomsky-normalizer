@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Grammar } from "../../src/grammar/Grammar";
-import { ReferencedSymbolError, UndeclaredStartVariableError, UndeclaredSymbolError } from "../../src/grammar/errors";
+import { Grammar } from "../../src/grammar/model/Grammar";
+import { ReferencedSymbolError, UndeclaredStartVariableError, UndeclaredSymbolError } from "../../src/grammar/model/errors";
 
 test("edits declared symbols and productions without invalidating references", () => {
   const grammar = new Grammar(["S"], ["a"], "S", [["S", [["a"]]]]);

@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFixture } from "../utils";
-import { parseGrammar } from "../../src/grammar/converterFromTextToGrammar";
+import { parseGrammar } from "../../src/io/converterFromTextToGrammar";
 import {
   MalformedGrammarError,
   NonEmptyIntersectionBetweenVarsAndTerminalsError,
   UndeclaredStartVariableError,
   UndeclaredSymbolError,
-} from "../../src/grammar/errors";
+} from "../../src/grammar/model/errors";
 
 test("reports invalid declarations and production references", () => {
   assert.throws(() => parseGrammar(readFixture("error/overlapping-symbols.txt")), NonEmptyIntersectionBetweenVarsAndTerminalsError);
