@@ -4,6 +4,7 @@ import { removeEmptyProductions } from "./grammar/simplification/emptyProduction
 import { removeUnitProductions } from "./grammar/simplification/unitProductionsRemoval";
 import { removeUnproductiveSymbols, removeUnreachableSymbols } from "./grammar/simplification/uselessSymbolsRemoval";
 import { isolateTerminals } from "./grammar/normalization/terminalIsolation";
+import { binarizeProductions } from "./grammar/normalization/productionBinarization";
 import { Logger } from "./logging/Logger";
 
 /** Reads and writes a grammar, reporting any argument, validation, or file error. */
@@ -28,6 +29,7 @@ function startMainProcess(args: string[]): void {
     }
 
     isolateTerminals(grammar, options.verbose);
+    binarizeProductions(grammar, options.verbose);
 
     writeGrammarFile(options.output, grammar);
   } catch (error) {
