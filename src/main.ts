@@ -1,11 +1,18 @@
 import { parseCliArguments } from "./cli/cli";
 import { readGrammarFile, writeGrammarFile } from "./io/grammarFiles";
+import { Logger } from "./logging/Logger";
 
 /** Reads and writes a grammar, reporting any argument, validation, or file error. */
 function startMainProcess(args: string[]): void {
   try {
     const options = parseCliArguments(args);
     const grammar = readGrammarFile(options.input);
+
+    if (options.verbose) {
+      const logger = Logger.getInstance();
+      logger.initialize(options.input);
+      logger.logGrammar("Initial grammar", grammar);
+    }
 
     writeGrammarFile(options.output, grammar);
   } catch (error) {
