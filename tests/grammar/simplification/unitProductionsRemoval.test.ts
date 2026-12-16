@@ -49,7 +49,7 @@ test("removes unit-only cycles without creating productions", () => {
 
 
 test("removes the unit production in the simple fixture", () => {
-  const grammar = parseGrammar(readFixture("success/simple-unit-productions.txt"));
+  const grammar = parseGrammar(readFixture("success/simple/simple-unit-productions.txt"));
   removeUnitProductions(grammar);
 
   assert.deepEqual([...grammar.productions()], [
@@ -59,7 +59,7 @@ test("removes the unit production in the simple fixture", () => {
 });
 
 test("resolves cycles and multiple paths in the complex fixture", () => {
-  const grammar = parseGrammar(readFixture("success/complex-unit-productions.txt"));
+  const grammar = parseGrammar(readFixture("success/complex/complex-unit-productions.txt"));
   removeUnitProductions(grammar);
 
   const expected = new Map<string, string[][]>([

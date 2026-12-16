@@ -16,7 +16,7 @@ test("reports invalid declarations and production references", () => {
 });
 
 test("reports malformed and duplicate production lines", () => {
-  assert.throws(() => parseGrammar(readFixture("success/01-sucess.txt").replace("B -> 0", "B -> 0\nB -> 1")), MalformedGrammarError);
+  assert.throws(() => parseGrammar(readFixture("success/complex/01-sucess.txt").replace("B -> 0", "B -> 0\nB -> 1")), MalformedGrammarError);
   assert.throws(() => parseGrammar(readFixture("error/malformed-production.txt")), MalformedGrammarError);
   assert.throws(() => parseGrammar(readFixture("error/malformed-production.txt").replace("B => 0", "B -> X_")), MalformedGrammarError);
 });

@@ -29,7 +29,7 @@ test("does not introduce lambda for non-nullable cycles", () => {
 
 
 test("removes the empty production from the simple fixture", () => {
-  const grammar = parseGrammar(readFixture("success/simple-empty-productions.txt"));
+  const grammar = parseGrammar(readFixture("success/simple/simple-empty-productions.txt"));
   removeEmptyProductions(grammar);
 
   assert.equal(grammar.startVariable(), "S");
@@ -40,7 +40,7 @@ test("removes the empty production from the simple fixture", () => {
 });
 
 test("preserves lambda and all nonempty expansions from the complex fixture", () => {
-  const grammar = parseGrammar(readFixture("success/complex-empty-productions.txt"));
+  const grammar = parseGrammar(readFixture("success/complex/complex-empty-productions.txt"));
   removeEmptyProductions(grammar);
 
   assert.equal(grammar.startVariable(), "S_1");
